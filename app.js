@@ -81,6 +81,12 @@
     if (footerHoursHeading) {
       footerHoursHeading.textContent = state.lang === "en" ? "Service Hours & Publication" : "Jam Layanan & Publikasi";
     }
+    const mbbAgenda = document.getElementById("mbb-agenda");
+    const mbbMitra = document.getElementById("mbb-mitra");
+    const mbbAsp = document.getElementById("mbb-asp");
+    if (mbbAgenda) mbbAgenda.textContent = state.lang === "en" ? "Agenda" : "Agenda";
+    if (mbbMitra) mbbMitra.textContent = state.lang === "en" ? "Partners" : "Mitra";
+    if (mbbAsp) mbbAsp.textContent = state.lang === "en" ? "Submit Aspiration" : "Ajukan Aspirasi";
   }
 
   function renderBriefingCard() {
