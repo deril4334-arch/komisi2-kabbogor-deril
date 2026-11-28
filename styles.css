@@ -46,6 +46,8 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -55,7 +57,8 @@ body {
   background-color: var(--bg-canvas);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 img, svg {
@@ -68,6 +71,8 @@ button, input, select, textarea {
 
 .container {
   width: min(1200px, calc(100% - 2.5rem));
+  max-width: 100%;
+  box-sizing: border-box;
   margin-inline: auto;
 }
 
@@ -343,6 +348,8 @@ button, input, select, textarea {
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--navy-950);
+  white-space: normal;
+  max-width: 100%;
   margin-bottom: 1.2rem;
 }
 
@@ -1668,12 +1675,16 @@ button, input, select, textarea {
 .sector-spotlight,
 .form-card,
 .docket-shell,
+.controls-bar,
+.filter-group,
+.search-box,
 .doc-card,
 .leader-card,
 .pillar-card,
 .fiscal-summary-card,
 .fiscal-bars-card {
   min-width: 0;
+  max-width: 100%;
 }
 
 /* Responsive: Tablet */
@@ -1959,7 +1970,18 @@ button, input, select, textarea {
   }
 }
 
-/* Narrow Smartphone Polish (375px) */
+/* Narrow Smartphone Polish (< 600px & 375px) */
+@media (max-width: 600px) {
+  .hero-title {
+    overflow-wrap: break-word;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+}
+
 @media (max-width: 480px) {
   .container {
     width: calc(100% - 1.5rem);
