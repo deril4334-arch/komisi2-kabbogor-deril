@@ -87,6 +87,11 @@
     if (mbbAgenda) mbbAgenda.textContent = state.lang === "en" ? "Agenda" : "Agenda";
     if (mbbMitra) mbbMitra.textContent = state.lang === "en" ? "Partners" : "Mitra";
     if (mbbAsp) mbbAsp.textContent = state.lang === "en" ? "Submit Aspiration" : "Ajukan Aspirasi";
+    const waDirectBtn = document.getElementById("wa-direct-btn");
+    const ticketWaBtn = document.getElementById("ticket-wa-btn");
+    const waLabel = state.lang === "en" ? "Send via WhatsApp" : "Kirim via WhatsApp";
+    if (waDirectBtn) waDirectBtn.textContent = waLabel;
+    if (ticketWaBtn) ticketWaBtn.textContent = waLabel;
   }
 
   function renderBriefingCard() {
@@ -478,7 +483,11 @@
   // Aspiration form submission & persistent localStorage history
   const STORAGE_KEY = "dprd_komisi2_tickets_v1";
   const formEl = document.getElementById("aspiration-form");
+  const submitBtn = document.getElementById("submit-aspiration-btn");
+  const waDirectBtn = document.getElementById("wa-direct-btn");
   const ticketBox = document.getElementById("ticket-box");
+  const ticketStatusBanner = document.getElementById("ticket-status-banner");
+  const ticketWaBtn = document.getElementById("ticket-wa-btn");
   const ticketCodeEl = document.getElementById("ticket-code");
   const copyBtn = document.getElementById("copy-ticket-btn");
   const historyEl = document.getElementById("ticket-history");
@@ -545,14 +554,28 @@
       .join("");
   }
 
-  formEl.addEventListener("submit", (e) => {
-    e.preventDefault();
+  function buildWhatsAppUrl({ code, name, contact, sectorLabel, type, summary }) {
+    const lines = [
+      "*ASPIRASI KOMISI II DPRD KAB. BOGOR*",
+      `No. Tiket: ${code}`,
+      `Nama/Instansi: ${name}`,
+      `Kontak: ${contact}`,
+      `Kategori: ${sectorLabel} (${type})`,
+      `Pesan: ${summary}`
+    ];
+    return `https://wa.me/6281111111111?text=${encodeURIComponent(lines.join("\n"))}`;
+  }
+
+  function recordTicket() {
     const randomNum = Math.floor(1000 + Math.random() * 9000);
     const code = `K2-2026-${randomNum}`;
     const name = document.getElementById("inp-name").value.trim();
+    const contact = document.getElementById("inp-contact").value.trim();
     const sectorId = document.getElementById("inp-sector").value;
     const type = document.getElementById("inp-type").value;
     const summary = document.getElementById("inp-message").value.trim();
+    const sectorObj = DATA.sectors.find((s) => s.id === sectorId);
+    const sectorLabel = sectorObj ? t(sectorObj.name) : sectorId;
     const now = new Date();
     const createdAt = now.toLocaleDateString(state.lang === "en" ? "en-GB" : "id-ID", {
       day: "2-digit",
@@ -565,12 +588,72 @@
     const tickets = loadTickets();
     tickets.unshift({ code, name, sectorId, type, summary, createdAt });
     saveTickets(tickets.slice(0, 20));
+    return { code, name, contact, sectorLabel, type, summary };
+  }
 
-    ticketCodeEl.textContent = code;
+  formEl.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const payload = recordTicket();
+    const origLabel = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = state.lang === "en" ? "Sending..." : "Mengirim...";
+
+    let emailSent = false;
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/setwan@bogorkab.go.id", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          _subject: "Aspirasi Baru Komisi II DPRD Kab. Bogor",
+          ticket_id: payload.code,
+          nama: payload.name,
+          kontak: payload.contact,
+          kategori: `${payload.sectorLabel} - ${payload.type}`,
+          pesan: payload.summary
+        })
+      });
+      emailSent = res.ok;
+    } catch (_) {
+      emailSent = false;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = origLabel;
+    }
+
+    ticketStatusBanner.textContent = emailSent
+      ? (state.lang === "en"
+          ? "Delivered via email to Secretariat & saved to your browser history."
+          : "Terkirim ke email Sekretariat & tersimpan di riwayat peramban Anda.")
+      : (state.lang === "en"
+          ? "Ticket saved locally. You may also forward it directly via WhatsApp below."
+          : "Tiket tersimpan di peramban. Anda juga dapat meneruskannya langsung via WhatsApp di bawah.");
+
+    ticketWaBtn.href = buildWhatsAppUrl(payload);
+    ticketCodeEl.textContent = payload.code;
     formEl.hidden = true;
     ticketBox.hidden = false;
     renderTicketHistory();
     historyEl.open = true;
+  });
+
+  waDirectBtn.addEventListener("click", () => {
+    if (!formEl.reportValidity()) return;
+    const payload = recordTicket();
+    const waUrl = buildWhatsAppUrl(payload);
+    ticketStatusBanner.textContent =
+      state.lang === "en"
+        ? "Ticket saved locally & WhatsApp message prepared."
+        : "Tiket tersimpan & pesan WhatsApp telah disiapkan.";
+    ticketWaBtn.href = waUrl;
+    ticketCodeEl.textContent = payload.code;
+    formEl.hidden = true;
+    ticketBox.hidden = false;
+    renderTicketHistory();
+    historyEl.open = true;
+    window.open(waUrl, "_blank", "noopener,noreferrer");
   });
 
   copyBtn.addEventListener("click", async () => {
