@@ -563,7 +563,7 @@
       `Kategori: ${sectorLabel} (${type})`,
       `Pesan: ${summary}`
     ];
-    return `https://wa.me/6281111111111?text=${encodeURIComponent(lines.join("\n"))}`;
+    return `https://wa.me/62895382135953?text=${encodeURIComponent(lines.join("\n"))}`;
   }
 
   function recordTicket() {
@@ -680,6 +680,26 @@
   clearHistoryBtn.addEventListener("click", () => {
     saveTickets([]);
     renderTicketHistory();
+  });
+
+  // Frontend inspection deterrent (allows normal typing/pasting in inputs & textareas)
+  document.addEventListener("contextmenu", (e) => {
+    const tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    e.preventDefault();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    const key = (e.key || "").toUpperCase();
+    const isInput = e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA");
+    if (
+      key === "F12" ||
+      (e.ctrlKey && e.shiftKey && (key === "I" || key === "J" || key === "C")) ||
+      (e.metaKey && e.altKey && key === "I") ||
+      (!isInput && e.ctrlKey && key === "U")
+    ) {
+      e.preventDefault();
+    }
   });
 
   // Initial Render
