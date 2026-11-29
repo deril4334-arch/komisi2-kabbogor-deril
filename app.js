@@ -600,14 +600,16 @@
 
     let emailSent = false;
     try {
-      const res = await fetch("https://formsubmit.co/ajax/setwan@bogorkab.go.id", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json"
         },
         body: JSON.stringify({
-          _subject: "Aspirasi Baru Komisi II DPRD Kab. Bogor",
+          access_key: "85cce03f-5e73-4751-80bb-65502fecc3e7",
+          subject: "Aspirasi Baru Komisi II DPRD Kab. Bogor",
+          from_name: "Portal Komisi II DPRD Kab. Bogor",
           ticket_id: payload.code,
           nama: payload.name,
           kontak: payload.contact,
