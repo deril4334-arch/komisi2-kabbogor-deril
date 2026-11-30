@@ -9,6 +9,32 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GovernmentOrganization",
+    "name": "Sekretariat DPRD Kabupaten Bogor — Komisi II",
+    "alternateName": "Komisi II DPRD Kabupaten Bogor (Bidang Perekonomian dan Keuangan)",
+    "description": "Portal informasi resmi Sekretariat DPRD Kabupaten Bogor — Komisi II (Masa Bakti 2024–2029) Bidang Perekonomian dan Keuangan.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Jl. Segar III, Komplek Perkantoran Pemda Kabupaten Bogor, Tengah",
+      "addressLocality": "Cibinong",
+      "addressRegion": "Jawa Barat",
+      "postalCode": "16914",
+      "addressCountry": "ID"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "08:00",
+      "closes": "16:00"
+    },
+    "sameAs": [
+      "https://www.instagram.com/setwankabbogor/"
+    ]
+  }
+  </script>
 </head>
 <body>
   <!-- Top Institutional Utility Bar -->
@@ -16,13 +42,13 @@
     <div class="container utility-inner">
       <div class="utility-left">
         <span class="utility-dot" aria-hidden="true"></span>
-        <span data-i18n="utilityTag">Official Public Transparency &amp; Secretariat Portal</span>
+        <span data-i18n="utilityTag">Portal Informasi Resmi · Sekretariat DPRD Kabupaten Bogor</span>
       </div>
       <div class="utility-right">
-        <span class="utility-meta" id="utility-hours">Mon–Fri · 08:00–16:00 WIB</span>
-        <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn" id="lang-en" data-lang="en">EN</button>
-          <button type="button" class="lang-btn active" id="lang-id" data-lang="id">ID</button>
+        <span class="utility-meta" id="utility-hours">Senin–Jumat · 08.00–16.00 WIB</span>
+        <div class="lang-switch" role="group" aria-label="Pengalih bahasa">
+          <button type="button" class="lang-btn" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn active" id="lang-id" data-lang="id" aria-pressed="true">ID</button>
         </div>
       </div>
     </div>
@@ -34,30 +60,30 @@
       <a href="#top" class="brand">
         <img src="logo-kabbogor.jpg" alt="Logo Kabupaten Bogor" class="brand-logo-img" />
         <div class="brand-text">
-          <span class="brand-title" id="brand-title">DPRD Secretariat · Commission II</span>
-          <span class="brand-sub" id="brand-sub">Economy, Finance &amp; Regional Development</span>
+          <span class="brand-title" id="brand-title">Sekretariat DPRD Kabupaten Bogor · Komisi II</span>
+          <span class="brand-sub" id="brand-sub">Bidang Perekonomian &amp; Keuangan Daerah</span>
         </div>
       </a>
 
-      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
-        <a href="#mandate" data-i18n="navMandate">Mandate</a>
-        <a href="#governance" data-i18n="navLeadership">Leadership</a>
-        <a href="#agenda" data-i18n="navAgenda">Agenda</a>
-        <a href="#fiscal" data-i18n="navBudget">Fiscal Data</a>
-        <a href="#documents" data-i18n="navDocuments">Documents</a>
-        <a href="#aspiration" data-i18n="navAspiration">Aspirations</a>
+      <nav class="nav-links" id="nav-links" aria-label="Navigasi utama">
+        <a href="#mandate" data-i18n="navMandate">Bidang Tugas</a>
+        <a href="#governance" data-i18n="navLeadership">Pimpinan</a>
+        <a href="#agenda" data-i18n="navAgenda">Kegiatan 2026</a>
+        <a href="#fiscal" data-i18n="navBudget">Struktur &amp; Lingkup</a>
+        <a href="#documents" data-i18n="navDocuments">Dokumen</a>
+        <a href="#aspiration" data-i18n="navAspiration">Aspirasi</a>
         <div class="mobile-drawer-lang">
-          <span class="mobile-drawer-lang-label" id="mobile-lang-label">Bahasa / Language</span>
-          <div class="lang-switch mobile-lang-switch" role="group" aria-label="Mobile language switcher">
-            <button type="button" class="lang-btn" data-lang="en">EN</button>
-            <button type="button" class="lang-btn active" data-lang="id">ID</button>
+          <span class="mobile-drawer-lang-label" id="mobile-lang-label">Bahasa</span>
+          <div class="lang-switch mobile-lang-switch" role="group" aria-label="Pengalih bahasa mobile">
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            <button type="button" class="lang-btn active" data-lang="id" aria-pressed="true">ID</button>
           </div>
         </div>
       </nav>
 
       <div class="nav-actions">
-        <a href="#aspiration" class="btn btn-primary btn-sm" data-i18n="ctaSubmit">Submit Aspiration</a>
-        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-controls="nav-links" aria-expanded="false">
+        <a href="#aspiration" class="btn btn-primary btn-sm" data-i18n="ctaSubmit">Kirim Aspirasi</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Buka menu navigasi" aria-controls="nav-links" aria-expanded="false">
           <svg class="icon-hamburger" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6" />
             <line x1="3" y1="12" x2="21" y2="12" />
@@ -104,13 +130,13 @@
             Komisi II melaksanakan fungsi pembentukan perda, anggaran, dan pengawasan pada 28 sektor unggulan meliputi perekonomian, keuangan &amp; pendapatan daerah (PAD), koperasi &amp; UMKM, perdagangan &amp; perindustrian, pariwisata, pertanian, peternakan, perikanan, ketahanan pangan, serta BUMD—difasilitasi secara administratif oleh Sekretariat DPRD Kabupaten Bogor.
           </p>
           <div class="hero-cta-row">
-            <a href="#aspiration" class="btn btn-primary" data-i18n="heroPrimaryBtn">Request Public Hearing</a>
-            <a href="#agenda" class="btn btn-secondary" data-i18n="heroSecondaryBtn">View Session Schedule</a>
+            <a href="#aspiration" class="btn btn-primary" data-i18n="heroPrimaryBtn">Ajukan Aspirasi / Audiensi</a>
+            <a href="#agenda" class="btn btn-secondary" data-i18n="heroSecondaryBtn">Lihat Kegiatan 2026</a>
           </div>
           <div class="hero-stats">
             <div class="stat-card">
               <div class="stat-value tabular" data-i18n="stat1Value">28 Sektor</div>
-              <div class="stat-label" data-i18n="stat1Label">Leading Sektor (Mitra SKPD &amp; BUMD)</div>
+              <div class="stat-label" data-i18n="stat1Label">Sektor Unggulan (Mitra SKPD &amp; BUMD)</div>
             </div>
             <div class="stat-card">
               <div class="stat-value tabular" data-i18n="stat2Value">4 Unsur</div>
@@ -124,14 +150,14 @@
         </div>
 
         <!-- Elevated Briefing Card -->
-        <aside class="briefing-card" aria-label="Commission II Live Briefing">
+        <aside class="briefing-card" id="briefing-card" aria-label="Ringkasan kegiatan terbaru Komisi II">
           <div class="briefing-banner">
             <div class="briefing-banner-top">
-              <div class="briefing-tabs" role="tablist">
-                <button type="button" class="briefing-tab active" id="tab-session" data-tab="session" data-i18n="briefingTab1">Next Session</button>
-                <button type="button" class="briefing-tab" id="tab-desk" data-tab="desk" data-i18n="briefingTab2">Secretariat Desk</button>
+              <div class="briefing-tabs" role="tablist" aria-label="Ringkasan kegiatan dan layanan sekretariat">
+                <button type="button" class="briefing-tab active" id="tab-session" data-tab="session" role="tab" aria-selected="true" data-i18n="briefingTab1">Kegiatan Terbaru</button>
+                <button type="button" class="briefing-tab" id="tab-desk" data-tab="desk" role="tab" aria-selected="false" data-i18n="briefingTab2">Layanan Setwan</button>
               </div>
-              <span class="briefing-badge" data-i18n="liveStatus">Scheduled Session</span>
+              <span class="briefing-badge" data-i18n="liveStatus">Terverifikasi · Nov 2026</span>
             </div>
             <div class="briefing-illustration">
               <div>
@@ -153,14 +179,14 @@
       <div class="container">
         <div class="section-header">
           <div class="eyebrow"><span class="eyebrow-index tabular">01 /</span><span data-i18n="mandateEyebrow">Ruang Lingkup &amp; Mitra Kerja</span></div>
-          <h2 class="section-title" data-i18n="mandateTitle">Core Mandate of Commission II</h2>
+          <h2 class="section-title" data-i18n="mandateTitle">Ruang Lingkup &amp; Mandat Komisi II</h2>
           <p class="section-desc" data-i18n="mandateDesc">
-            Select a strategic economic sector below to inspect partner regional agencies (OPD), active legislative priorities, and oversight indicators.
+            Pilih sektor di bawah ini untuk melihat daftar Satuan Kerja Perangkat Daerah (SKPD) dan BUMD Kabupaten Bogor yang menjadi mitra kerja resmi Komisi II pada 28 sektor unggulan.
           </p>
         </div>
 
         <div class="mandate-grid">
-          <div class="sector-list" id="sector-list" role="tablist" aria-label="Economic Sectors">
+          <div class="sector-list" id="sector-list" role="tablist" aria-label="Sektor bidang tugas Komisi II">
             <!-- Rendered by app.js -->
           </div>
           <div class="sector-spotlight" id="sector-spotlight" aria-live="polite">
@@ -175,17 +201,17 @@
       <div class="container">
         <div class="section-header">
           <div class="eyebrow"><span class="eyebrow-index tabular">02 /</span><span data-i18n="govEyebrow">Struktur Kelembagaan</span></div>
-          <h2 class="section-title" data-i18n="govTitle">Commission Leadership &amp; Secretariat Support</h2>
+          <h2 class="section-title" data-i18n="govTitle">Pimpinan Komisi II (2024–2029) &amp; Dukungan Sekretariat</h2>
           <p class="section-desc" data-i18n="govDesc">
-            Effective parliamentary oversight relies on seamless administrative, legal-drafting, and archival facilitation by the DPRD Secretariat.
+            Pelaksanaan tugas Komisi II DPRD Kabupaten Bogor didukung oleh Sekretariat DPRD dalam tata kelola persidangan, pengarsipan risalah, dan layanan aspirasi masyarakat.
           </p>
         </div>
 
         <div class="secretariat-panel">
           <div class="secretariat-top">
-            <h3 data-i18n="secretariatCardTitle">Secretariat Facilitation Unit (Subbagian Komisi II)</h3>
+            <h3 data-i18n="secretariatCardTitle">Subbagian Fasilitasi Komisi II (Sekretariat DPRD)</h3>
             <p data-i18n="secretariatCardDesc">
-              Provides technical, administrative, and regulatory support so every working meeting, budget review, and public hearing produces verifiable public records.
+              Menyelenggarakan dukungan administratif, protokol rapat kerja, pengarsipan risalah resmi, serta penerimaan berkas audiensi publik di Komplek Perkantoran Pemda Cibinong.
             </p>
           </div>
           <div class="pillar-grid" id="secretariat-pillars">
@@ -193,7 +219,7 @@
           </div>
         </div>
 
-        <h3 class="subsection-title" data-i18n="leadershipTitle">Commission II Leadership &amp; Secretariat Liaison</h3>
+        <h3 class="subsection-title" data-i18n="leadershipTitle">Pimpinan Komisi II DPRD Kabupaten Bogor (2024–2029)</h3>
         <div class="leadership-grid" id="leadership-grid">
           <!-- Rendered by app.js -->
         </div>
@@ -205,18 +231,18 @@
       <div class="container">
         <div class="section-header">
           <div class="eyebrow"><span class="eyebrow-index tabular">03 /</span><span data-i18n="agendaEyebrow">Rekam Kegiatan Tahun 2026</span></div>
-          <h2 class="section-title" data-i18n="agendaTitle">Meeting Agenda &amp; Public Hearings</h2>
+          <h2 class="section-title" data-i18n="agendaTitle">Agenda Rapat Paripurna, Mediasi &amp; Pengawasan 2026</h2>
           <p class="section-desc" data-i18n="agendaDesc">
-            Track upcoming working sessions (Rapat Kerja), public hearings (RDPU), and published meeting minutes facilitated by the Secretariat.
+            Rekam kegiatan resmi Komisi II dan DPRD Kabupaten Bogor sepanjang tahun 2026 hingga November 2026 yang difasilitasi oleh Sekretariat DPRD.
           </p>
         </div>
 
         <div class="controls-bar">
-          <div class="filter-group" id="agenda-filters">
-            <button type="button" class="filter-pill active" data-filter="all" data-i18n="filterAll">All Sessions</button>
-            <button type="button" class="filter-pill" data-filter="upcoming" data-i18n="filterUpcoming">Upcoming</button>
-            <button type="button" class="filter-pill" data-filter="hearing" data-i18n="filterHearing">Public Hearing</button>
-            <button type="button" class="filter-pill" data-filter="completed" data-i18n="filterCompleted">Completed</button>
+          <div class="filter-group" id="agenda-filters" role="group" aria-label="Filter jenis kegiatan">
+            <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true" data-i18n="filterAll">Semua Kegiatan</button>
+            <button type="button" class="filter-pill" data-filter="upcoming" aria-pressed="false" data-i18n="filterUpcoming">Kunjungan Kerja</button>
+            <button type="button" class="filter-pill" data-filter="hearing" aria-pressed="false" data-i18n="filterHearing">Mediasi &amp; Lapangan</button>
+            <button type="button" class="filter-pill" data-filter="completed" aria-pressed="false" data-i18n="filterCompleted">Paripurna &amp; Rapat Kerja</button>
           </div>
 
           <div class="search-box">
@@ -224,7 +250,7 @@
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
-            <input type="search" id="agenda-search" data-i18n-placeholder="searchAgendaPlaceholder" placeholder="Search topic, agency, or room..." aria-label="Search meetings" />
+            <input type="search" id="agenda-search" data-i18n-placeholder="searchAgendaPlaceholder" placeholder="Cari topik, SKPD/BUMD, atau tanggal..." aria-label="Cari agenda kegiatan" />
           </div>
         </div>
 
@@ -247,9 +273,9 @@
       <div class="container">
         <div class="section-header">
           <div class="eyebrow"><span class="eyebrow-index tabular">04 /</span><span data-i18n="fiscalEyebrow">Struktur &amp; Cakupan Pengawasan</span></div>
-          <h2 class="section-title" data-i18n="fiscalTitle">Regional Budget &amp; Revenue Oversight</h2>
+          <h2 class="section-title" data-i18n="fiscalTitle">Komposisi Kelembagaan &amp; Lingkup Pengawasan</h2>
           <p class="section-desc" data-i18n="fiscalDesc">
-            Real-time overview of Commission II sectoral budget tracking, Own-Source Revenue (PAD) realization, and BUMD performance targets.
+            Ringkasan fakta struktural DPRD Kabupaten Bogor, mitra SKPD/BUMD Komisi II, serta fokus pengawasan legislasi dan PAD tahun 2026.
           </p>
         </div>
 
@@ -257,12 +283,12 @@
           <div class="fiscal-summary-card">
             <div>
               <div class="year-switch" role="group" aria-label="Tampilan Data">
-                <button type="button" class="year-btn active" data-year="2026" id="btn-struct-2026">Struktur &amp; Lingkup</button>
-                <button type="button" class="year-btn" data-year="2025" id="btn-struct-2025">Rekam 2026</button>
+                <button type="button" class="year-btn active" data-year="2026" aria-pressed="true" id="btn-struct-2026">Struktur &amp; Lingkup</button>
+                <button type="button" class="year-btn" data-year="2025" aria-pressed="false" id="btn-struct-2025">Rekam 2026</button>
               </div>
               <div style="margin-top:1.5rem">
                 <div class="spotlight-label" id="fiscal-subtitle">Komposisi Struktural Terverifikasi · DPRD Kabupaten Bogor (2024–2029)</div>
-                <div class="fiscal-big tabular" id="fiscal-headline">28 Leading Sektor</div>
+                <div class="fiscal-big tabular" id="fiscal-headline">28 Sektor Unggulan</div>
                 <p style="margin:0;color:var(--text-secondary);font-size:0.9rem" id="fiscal-headline-label">
                   Cakupan Pengawasan Komisi II pada 12 Mitra SKPD &amp; BUMD Kabupaten Bogor
                 </p>
@@ -271,7 +297,7 @@
             <div class="desk-item">
               <strong id="fiscal-note-title">Catatan Kelembagaan Resmi</strong>
               <p id="fiscal-note-body">
-                Data di atas memuat fakta struktural resmi DPRD Kabupaten Bogor (55 Anggota dari 9 Fraksi, 4 Unsur Pimpinan Komisi II, 28 Leading Sektor, dan 12 mitra SKPD/BUMD). Dokumen resmi APBD dalam nilai Rupiah dipublikasikan melalui BPKAD dan PPID Kabupaten Bogor.
+                Data di atas memuat fakta struktural resmi DPRD Kabupaten Bogor (55 Anggota dari 9 Fraksi, 4 Unsur Pimpinan Komisi II, 28 Sektor Unggulan, dan 12 mitra SKPD/BUMD). Dokumen resmi APBD dalam nilai Rupiah dipublikasikan melalui BPKAD dan PPID Kabupaten Bogor.
               </p>
             </div>
           </div>
@@ -288,9 +314,9 @@
       <div class="container">
         <div class="section-header">
           <div class="eyebrow"><span class="eyebrow-index tabular">05 /</span><span data-i18n="docsEyebrow">PPID &amp; Kearsipan</span></div>
-          <h2 class="section-title" data-i18n="docsTitle">Official Documents &amp; Meeting Minutes</h2>
+          <h2 class="section-title" data-i18n="docsTitle">Catatan Legislasi &amp; Ringkasan Persidangan</h2>
           <p class="section-desc" data-i18n="docsDesc">
-            Access draft regional regulations (Raperda), official hearing minutes (Risalah Rapat), and Commission II fiscal recommendations.
+            Daftar ringkasan Raperda prakarsa DPRD tahun 2026, berita acara mediasi lapangan, dan catatan evaluasi Komisi II DPRD Kabupaten Bogor.
           </p>
         </div>
 
@@ -306,60 +332,61 @@
         <div class="aspiration-grid">
           <div>
             <div class="eyebrow"><span class="eyebrow-index tabular">06 /</span><span data-i18n="aspEyebrow">Layanan Partisipasi Publik</span></div>
-            <h2 class="section-title" data-i18n="aspTitle">Submit Public Aspiration or Hearing Request</h2>
+            <h2 class="section-title" data-i18n="aspTitle">Formulir Aspirasi &amp; Permohonan Audiensi</h2>
             <p class="section-desc" data-i18n="aspDesc">
-              Associations, MSME actors, cooperatives, and citizens may submit policy input or request an official audience (Audiensi) facilitated by the DPRD Secretariat.
+              Masyarakat, pelaku UMKM, koperasi, petani, peternak, dan asosiasi usaha di Kabupaten Bogor dapat menyampaikan aspirasi atau permohonan audiensi resmi melalui Sekretariat DPRD.
             </p>
 
             <div class="sla-list">
               <div class="sla-card">
-                <h4 data-i18n="slaStep1Title">1. Digital Intake</h4>
-                <p data-i18n="slaStep1Desc">Submissions are logged automatically by the Secretariat Sub-Division for Commission II.</p>
+                <h4 data-i18n="slaStep1Title">1. Registrasi Tiket</h4>
+                <p data-i18n="slaStep1Desc">Permohonan memperoleh nomor tiket otomatis (K2-2026-XXXX) dan tersimpan pada riwayat peramban Anda.</p>
               </div>
               <div class="sla-card">
-                <h4 data-i18n="slaStep2Title">2. Verification (≤ 3 Workdays)</h4>
-                <p data-i18n="slaStep2Desc">Staff verify jurisdiction and match your topic with the relevant partner agency (OPD).</p>
+                <h4 data-i18n="slaStep2Title">2. Verifikasi Administratif</h4>
+                <p data-i18n="slaStep2Desc">Staf Sekretariat memverifikasi kesesuaian bidang tugas serta SKPD/BUMD mitra kerja terkait.</p>
               </div>
               <div class="sla-card">
-                <h4 data-i18n="slaStep3Title">3. Commission Disposition</h4>
-                <p data-i18n="slaStep3Desc">Urgent economic matters are scheduled into an official Public Hearing (RDPU) calendar.</p>
+                <h4 data-i18n="slaStep3Title">3. Disposisi Komisi II</h4>
+                <p data-i18n="slaStep3Desc">Substansi yang memenuhi syarat diteruskan ke Pimpinan Komisi II untuk penjadwalan Rapat Kerja atau RDPU.</p>
               </div>
             </div>
           </div>
 
           <div class="form-card">
-            <form id="aspiration-form">
+            <form id="aspiration-form" novalidate>
               <div class="form-grid">
                 <div class="form-field">
-                  <label for="inp-name" data-i18n="formName">Full Name / Organization</label>
-                  <input type="text" id="inp-name" required placeholder="e.g. Koperasi Pasar Jaya" />
+                  <label for="inp-name" data-i18n="formName">Nama Lengkap / Instansi / Lembaga</label>
+                  <input type="text" id="inp-name" required minlength="2" maxlength="120" data-i18n-placeholder="placeholderName" placeholder="Contoh: Koperasi Pasar Jaya Cibinong" />
                 </div>
                 <div class="form-field">
-                  <label for="inp-contact" data-i18n="formContact">Email or WhatsApp Number</label>
-                  <input type="text" id="inp-contact" required placeholder="name@example.org / 0812..." />
+                  <label for="inp-contact" data-i18n="formContact">Email atau Nomor Telepon / WhatsApp</label>
+                  <input type="text" id="inp-contact" required minlength="5" maxlength="120" data-i18n-placeholder="placeholderContact" placeholder="nama@instansi.go.id / 0812..." />
                 </div>
               </div>
               <div class="form-grid">
                 <div class="form-field">
-                  <label for="inp-sector" data-i18n="formSector">Economic Sector</label>
+                  <label for="inp-sector" data-i18n="formSector">Bidang Terkait</label>
                   <select id="inp-sector" required></select>
                 </div>
                 <div class="form-field">
-                  <label for="inp-type" data-i18n="formType">Submission Type</label>
+                  <label for="inp-type" data-i18n="formType">Jenis Permohonan</label>
                   <select id="inp-type" required>
-                    <option value="Policy Aspiration">Policy Aspiration / Masukan Kebijakan</option>
-                    <option value="Public Hearing Request">Public Hearing Request / Permohonan Audiensi</option>
-                    <option value="Budget & BUMD Inquiry">Budget &amp; BUMD Inquiry / Informasi Anggaran</option>
+                    <option value="Masukan Kebijakan">Masukan Kebijakan</option>
+                    <option value="Permohonan Audiensi">Permohonan Audiensi</option>
+                    <option value="Informasi Anggaran & BUMD">Informasi Anggaran &amp; BUMD</option>
                   </select>
                 </div>
               </div>
               <div class="form-field">
-                <label for="inp-message" data-i18n="formMessage">Aspiration Summary or Hearing Purpose</label>
-                <textarea id="inp-message" rows="4" required placeholder="Describe your economic policy input, market issue, or requested hearing agenda..."></textarea>
+                <label for="inp-message" data-i18n="formMessage">Uraian Singkat Aspirasi atau Maksud Audiensi</label>
+                <textarea id="inp-message" rows="4" required minlength="10" maxlength="1500" data-i18n-placeholder="placeholderMessage" placeholder="Uraikan masukan kebijakan ekonomi, kendala UMKM, atau agenda audiensi yang diajukan..."></textarea>
               </div>
+              <p id="form-error" role="alert" hidden style="margin:0 0 0.9rem;padding:0.55rem 0.8rem;border-radius:var(--radius-sm);background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;font-size:0.82rem;font-weight:600;"></p>
               <div class="form-actions">
                 <button type="submit" class="btn btn-primary" id="submit-aspiration-btn" data-i18n="formSubmit">
-                  Submit Official Request
+                  Kirim Permohonan Resmi
                 </button>
                 <button type="button" class="btn btn-secondary" id="wa-direct-btn">
                   Kirim via WhatsApp
@@ -368,22 +395,22 @@
             </form>
 
             <div class="ticket-box" id="ticket-box" hidden>
-              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#146347" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 0.6rem">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#146347" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin:0 auto 0.6rem">
                 <circle cx="12" cy="12" r="10" />
                 <path d="M8 12l3 3 5-5" />
               </svg>
               <h3 style="margin:0 0 0.35rem;font-family:var(--font-serif);font-size:1.45rem;color:var(--navy-950)" data-i18n="ticketSuccessTitle">
-                Aspiration Logged Successfully
+                Tiket Aspirasi Tercatat
               </h3>
               <p style="margin:0;color:var(--text-secondary);font-size:0.9rem" data-i18n="ticketSuccessDesc">
-                Save your tracking code below to follow up with the DPRD Secretariat desk.
+                Simpan kode registrasi di bawah ini untuk keperluan tindak lanjut administrasi dengan Sekretariat DPRD Kabupaten Bogor.
               </p>
-              <div class="ticket-status-banner" id="ticket-status-banner"></div>
+              <div class="ticket-status-banner" id="ticket-status-banner" role="status" aria-live="polite"></div>
               <div class="ticket-code tabular" id="ticket-code">K2-2026-0000</div>
               <div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;margin-top:0.5rem">
-                <button type="button" class="btn btn-secondary btn-sm" id="copy-ticket-btn" data-i18n="copyTicket">Copy Code</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="copy-ticket-btn" data-i18n="copyTicket">Salin Kode</button>
                 <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" id="ticket-wa-btn">Kirim via WhatsApp</a>
-                <button type="button" class="btn btn-primary btn-sm" id="reset-form-btn" data-i18n="newSubmission">Submit Another Request</button>
+                <button type="button" class="btn btn-primary btn-sm" id="reset-form-btn" data-i18n="newSubmission">Buat Permohonan Baru</button>
               </div>
             </div>
 
@@ -463,14 +490,14 @@
   </nav>
 
   <!-- Detail Modal (Agenda Brief / Document Summary) -->
-  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
     <div class="modal-panel">
       <div class="modal-header">
         <div>
-          <div class="doc-code" id="modal-code">CODE</div>
-          <h3 style="margin:0.3rem 0 0;font-family:var(--font-serif);font-size:1.38rem;color:var(--navy-950)" id="modal-title">Title</h3>
+          <div class="doc-code" id="modal-code">KODE</div>
+          <h3 style="margin:0.3rem 0 0;font-family:var(--font-serif);font-size:1.38rem;color:var(--navy-950)" id="modal-title">Judul</h3>
         </div>
-        <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Tutup jendela rincian">&times;</button>
       </div>
       <div id="modal-body" style="font-size:0.93rem;color:var(--text-secondary)"></div>
     </div>

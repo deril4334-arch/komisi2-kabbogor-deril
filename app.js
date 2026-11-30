@@ -5,8 +5,17 @@
   const DATA = window.PORTAL_DATA;
   if (!DATA) return;
 
+  const LANG_STORAGE_KEY = "dprd_komisi2_lang_v1";
+  let savedLang = "id";
+  try {
+    const stored = localStorage.getItem(LANG_STORAGE_KEY);
+    if (stored === "en" || stored === "id") savedLang = stored;
+  } catch (_) {
+    // Ignore storage errors in restricted contexts
+  }
+
   const state = {
-    lang: "id",
+    lang: savedLang,
     briefingTab: "session",
     activeSector: DATA.sectors[0].id,
     agendaFilter: "all",
@@ -81,6 +90,52 @@
     if (footerHoursHeading) {
       footerHoursHeading.textContent = state.lang === "en" ? "Service Hours & Publication" : "Jam Layanan & Publikasi";
     }
+    document.title =
+      state.lang === "en"
+        ? "Sekretariat DPRD Kabupaten Bogor · Commission II (Economy & Finance)"
+        : "Sekretariat DPRD Kabupaten Bogor · Komisi II (Perekonomian & Keuangan)";
+
+    document.querySelectorAll(".lang-btn").forEach((b) => {
+      const isActive = b.dataset.lang === state.lang;
+      b.classList.toggle("active", isActive);
+      b.setAttribute("aria-pressed", String(isActive));
+    });
+
+    const typeSelect = document.getElementById("inp-type");
+    if (typeSelect) {
+      const prevType = typeSelect.value;
+      const typeOptions =
+        state.lang === "en"
+          ? [
+              { value: "Policy Aspiration", label: "Policy Aspiration" },
+              { value: "Public Hearing Request", label: "Public Hearing Request" },
+              { value: "Budget & BUMD Inquiry", label: "Budget & BUMD Inquiry" }
+            ]
+          : [
+              { value: "Masukan Kebijakan", label: "Masukan Kebijakan" },
+              { value: "Permohonan Audiensi", label: "Permohonan Audiensi" },
+              { value: "Informasi Anggaran & BUMD", label: "Informasi Anggaran & BUMD" }
+            ];
+      const prevIdx = Math.max(
+        0,
+        Array.from(typeSelect.options).findIndex((o) => o.value === prevType)
+      );
+      typeSelect.innerHTML = typeOptions
+        .map((opt) => `<option value="${escapeHtml(opt.value)}">${escapeHtml(opt.label)}</option>`)
+        .join("");
+      typeSelect.selectedIndex = prevIdx;
+    }
+
+    const modalClose = document.getElementById("modal-close");
+    if (modalClose) {
+      modalClose.setAttribute("aria-label", state.lang === "en" ? "Close details dialog" : "Tutup jendela rincian");
+    }
+
+    const mobileBtnEl = document.getElementById("mobile-menu-btn");
+    if (mobileBtnEl) {
+      mobileBtnEl.setAttribute("aria-label", state.lang === "en" ? "Toggle navigation menu" : "Buka menu navigasi");
+    }
+
     const mbbAgenda = document.getElementById("mbb-agenda");
     const mbbMitra = document.getElementById("mbb-mitra");
     const mbbAsp = document.getElementById("mbb-asp");
@@ -329,15 +384,29 @@
       .join("");
   }
 
+  let lastFocusedEl = null;
+
   function openModal(code, title, bodyHtml) {
+    lastFocusedEl = document.activeElement;
     document.getElementById("modal-code").textContent = code;
     document.getElementById("modal-title").textContent = title;
     document.getElementById("modal-body").innerHTML = bodyHtml;
-    document.getElementById("detail-modal").classList.add("open");
+    const modal = document.getElementById("detail-modal");
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    const closeBtn = document.getElementById("modal-close");
+    if (closeBtn) closeBtn.focus();
   }
 
   function closeModal() {
-    document.getElementById("detail-modal").classList.remove("open");
+    const modal = document.getElementById("detail-modal");
+    if (!modal.classList.contains("open")) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
   }
 
   function renderAll() {
@@ -354,10 +423,12 @@
   // Event Listeners
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.lang = btn.dataset.lang;
-      document.querySelectorAll(".lang-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.lang === state.lang);
-      });
+      state.lang = btn.dataset.lang === "en" ? "en" : "id";
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, state.lang);
+      } catch (_) {
+        // Ignore storage errors
+      }
       renderAll();
     });
   });
@@ -365,7 +436,11 @@
   document.querySelectorAll(".briefing-tab").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.briefingTab = btn.dataset.tab;
-      document.querySelectorAll(".briefing-tab").forEach((b) => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".briefing-tab").forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
       renderBriefingCard();
     });
   });
@@ -381,7 +456,11 @@
     const btn = e.target.closest("[data-filter]");
     if (!btn) return;
     state.agendaFilter = btn.dataset.filter;
-    document.querySelectorAll("#agenda-filters .filter-pill").forEach((b) => b.classList.toggle("active", b === btn));
+    document.querySelectorAll("#agenda-filters .filter-pill").forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
     renderAgendas();
   });
 
@@ -393,7 +472,11 @@
   document.querySelectorAll(".year-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.fiscalYear = btn.dataset.year;
-      document.querySelectorAll(".year-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".year-btn").forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
       renderFiscal();
     });
   });
@@ -505,11 +588,30 @@
       .replace(/'/g, "&#39;");
   }
 
+  function sanitizeText(str, maxLen = 1500) {
+    return String(str || "")
+      .replace(/[\u0000-\u001F\u007F]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, maxLen);
+  }
+
   function loadTickets() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
+      if (!Array.isArray(parsed)) return [];
+      return parsed
+        .filter((item) => item && typeof item === "object" && typeof item.code === "string")
+        .map((item) => ({
+          code: sanitizeText(item.code, 32),
+          name: sanitizeText(item.name, 120),
+          sectorId: sanitizeText(item.sectorId, 40),
+          sectorLabel: sanitizeText(item.sectorLabel, 120),
+          type: sanitizeText(item.type, 80),
+          summary: sanitizeText(item.summary, 1500),
+          createdAt: sanitizeText(item.createdAt, 60)
+        }));
     } catch (_) {
       return [];
     }
@@ -554,26 +656,78 @@
       .join("");
   }
 
+  function validateFormInputs() {
+    const formErrorEl = document.getElementById("form-error");
+    const name = sanitizeText(document.getElementById("inp-name").value, 120);
+    const contact = sanitizeText(document.getElementById("inp-contact").value, 120);
+    const sectorId = document.getElementById("inp-sector").value;
+    const type = sanitizeText(document.getElementById("inp-type").value, 80);
+    const summary = sanitizeText(document.getElementById("inp-message").value, 1500);
+
+    let errMsg = "";
+    if (name.length < 2) {
+      errMsg =
+        state.lang === "en"
+          ? "Please enter your full name or organization (at least 2 characters)."
+          : "Mohon isi nama lengkap atau instansi (minimal 2 karakter).";
+    } else if (contact.length < 5) {
+      errMsg =
+        state.lang === "en"
+          ? "Please enter a valid email address or phone/WhatsApp number."
+          : "Mohon isi alamat email atau nomor telepon/WhatsApp yang valid.";
+    } else if (!DATA.sectors.some((s) => s.id === sectorId)) {
+      errMsg =
+        state.lang === "en"
+          ? "Please select a valid Commission II sector."
+          : "Mohon pilih bidang tugas Komisi II yang sesuai.";
+    } else if (summary.length < 10) {
+      errMsg =
+        state.lang === "en"
+          ? "Please provide a brief aspiration summary (at least 10 characters)."
+          : "Mohon uraikan ringkasan aspirasi atau maksud audiensi (minimal 10 karakter).";
+    }
+
+    if (errMsg) {
+      if (formErrorEl) {
+        formErrorEl.textContent = errMsg;
+        formErrorEl.hidden = false;
+      }
+      return null;
+    }
+
+    if (formErrorEl) {
+      formErrorEl.textContent = "";
+      formErrorEl.hidden = true;
+    }
+    return { name, contact, sectorId, type, summary };
+  }
+
   function buildWhatsAppUrl({ code, name, contact, sectorLabel, type, summary }) {
-    const lines = [
-      "*ASPIRASI KOMISI II DPRD KAB. BOGOR*",
-      `No. Tiket: ${code}`,
-      `Nama/Instansi: ${name}`,
-      `Kontak: ${contact}`,
-      `Kategori: ${sectorLabel} (${type})`,
-      `Pesan: ${summary}`
-    ];
+    const lines =
+      state.lang === "en"
+        ? [
+            "*PUBLIC ASPIRATION · COMMISSION II DPRD KAB. BOGOR*",
+            `Ticket ID: ${code}`,
+            `Name/Organization: ${name}`,
+            `Contact: ${contact}`,
+            `Category: ${sectorLabel} (${type})`,
+            `Message: ${summary}`
+          ]
+        : [
+            "*ASPIRASI KOMISI II DPRD KAB. BOGOR*",
+            `No. Tiket: ${code}`,
+            `Nama/Instansi: ${name}`,
+            `Kontak: ${contact}`,
+            `Kategori: ${sectorLabel} (${type})`,
+            `Pesan: ${summary}`
+          ];
     return `https://wa.me/62895382135953?text=${encodeURIComponent(lines.join("\n"))}`;
   }
 
-  function recordTicket() {
+  function recordTicket(validated) {
     const randomNum = Math.floor(1000 + Math.random() * 9000);
     const code = `K2-2026-${randomNum}`;
-    const name = document.getElementById("inp-name").value.trim();
-    const contact = document.getElementById("inp-contact").value.trim();
-    const sectorId = document.getElementById("inp-sector").value;
-    const type = document.getElementById("inp-type").value;
-    const summary = document.getElementById("inp-message").value.trim();
+    const { name, contact, sectorId, type, summary } = validated;
     const sectorObj = DATA.sectors.find((s) => s.id === sectorId);
     const sectorLabel = sectorObj ? t(sectorObj.name) : sectorId;
     const now = new Date();
@@ -586,52 +740,76 @@
     });
 
     const tickets = loadTickets();
-    tickets.unshift({ code, name, sectorId, type, summary, createdAt });
+    tickets.unshift({ code, name, sectorId, sectorLabel, type, summary, createdAt });
     saveTickets(tickets.slice(0, 20));
     return { code, name, contact, sectorLabel, type, summary };
   }
 
   formEl.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const payload = recordTicket();
+    const validated = validateFormInputs();
+    if (!validated) return;
+
+    const payload = recordTicket(validated);
     const origLabel = submitBtn.textContent;
     submitBtn.disabled = true;
     submitBtn.textContent = state.lang === "en" ? "Sending..." : "Mengirim...";
 
     let emailSent = false;
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify({
-          access_key: "85cce03f-5e73-4751-80bb-65502fecc3e7",
-          subject: "Aspirasi Baru Komisi II DPRD Kab. Bogor",
-          from_name: "Portal Komisi II DPRD Kab. Bogor",
-          ticket_id: payload.code,
-          nama: payload.name,
-          kontak: payload.contact,
-          kategori: `${payload.sectorLabel} - ${payload.type}`,
-          pesan: payload.summary
-        })
-      });
-      emailSent = res.ok;
-    } catch (_) {
-      emailSent = false;
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = origLabel;
+    const isOffline = typeof navigator !== "undefined" && navigator.onLine === false;
+
+    if (!isOffline) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          signal: controller.signal,
+          body: JSON.stringify({
+            access_key: "85cce03f-5e73-4751-80bb-65502fecc3e7",
+            subject: "Aspirasi Baru Komisi II DPRD Kab. Bogor",
+            from_name: "Portal Komisi II DPRD Kab. Bogor",
+            ticket_id: payload.code,
+            nama: payload.name,
+            kontak: payload.contact,
+            kategori: `${payload.sectorLabel} - ${payload.type}`,
+            pesan: payload.summary
+          })
+        });
+        if (res.ok) {
+          const json = await res.json().catch(() => ({}));
+          emailSent = Boolean(json && json.success);
+        }
+      } catch (_) {
+        emailSent = false;
+      } finally {
+        clearTimeout(timeoutId);
+      }
     }
 
-    ticketStatusBanner.textContent = emailSent
-      ? (state.lang === "en"
+    submitBtn.disabled = false;
+    submitBtn.textContent = origLabel;
+
+    if (emailSent) {
+      ticketStatusBanner.textContent =
+        state.lang === "en"
           ? "Delivered via email to Secretariat & saved to your browser history."
-          : "Terkirim ke email Sekretariat & tersimpan di riwayat peramban Anda.")
-      : (state.lang === "en"
-          ? "Ticket saved locally. You may also forward it directly via WhatsApp below."
-          : "Tiket tersimpan di peramban. Anda juga dapat meneruskannya langsung via WhatsApp di bawah.");
+          : "Terkirim ke email Sekretariat & tersimpan di riwayat peramban Anda.";
+    } else if (isOffline) {
+      ticketStatusBanner.textContent =
+        state.lang === "en"
+          ? "You appear to be offline. Your ticket is saved locally and can be forwarded via WhatsApp below."
+          : "Koneksi internet sedang luring. Tiket tetap tersimpan di peramban dan dapat dikirim via WhatsApp di bawah.";
+    } else {
+      ticketStatusBanner.textContent =
+        state.lang === "en"
+          ? "Ticket saved locally (email gateway unreachable). You may forward it directly via WhatsApp below."
+          : "Tiket tersimpan di peramban (layanan email sedang tidak terjangkau). Anda dapat meneruskannya langsung via WhatsApp di bawah.";
+    }
 
     ticketWaBtn.href = buildWhatsAppUrl(payload);
     ticketCodeEl.textContent = payload.code;
@@ -642,8 +820,9 @@
   });
 
   waDirectBtn.addEventListener("click", () => {
-    if (!formEl.reportValidity()) return;
-    const payload = recordTicket();
+    const validated = validateFormInputs();
+    if (!validated) return;
+    const payload = recordTicket(validated);
     const waUrl = buildWhatsAppUrl(payload);
     ticketStatusBanner.textContent =
       state.lang === "en"
