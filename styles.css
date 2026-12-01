@@ -50,6 +50,15 @@ html {
   max-width: 100%;
 }
 
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -400,6 +409,12 @@ button, input, select, textarea {
   border-top: 2px solid var(--navy-950);
   border-radius: var(--radius-sm);
   padding: 0.85rem 0.95rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .stat-value {
@@ -897,6 +912,12 @@ button, input, select, textarea {
   flex-direction: column;
   gap: 0.75rem;
   box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.leader-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .leader-head {
@@ -1059,7 +1080,7 @@ button, input, select, textarea {
   padding: 1.2rem 1.25rem;
   border-bottom: 1px solid var(--border-subtle);
   align-items: start;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.2s ease;
 }
 
 .docket-row:last-child {
@@ -1068,6 +1089,7 @@ button, input, select, textarea {
 
 .docket-row:hover {
   background: #FAF8F3;
+  transform: translateY(-2px);
 }
 
 .docket-col-date,
@@ -1288,6 +1310,12 @@ button, input, select, textarea {
   justify-content: space-between;
   gap: 1rem;
   box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.doc-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .doc-head {
@@ -2121,5 +2149,32 @@ button, input, select, textarea {
     padding: 0.6rem 1rem;
     max-width: 100%;
     overflow-wrap: anywhere;
+  }
+}
+
+/* GSAP Word-by-Word Heading Reveal */
+.word-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.word-wrap .word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

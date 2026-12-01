@@ -418,6 +418,7 @@
     renderFiscal();
     renderDocuments();
     renderTicketHistory();
+    refreshMotionAnimations();
   }
 
   // Event Listeners
@@ -878,6 +879,150 @@
       (!isInput && e.ctrlKey && key === "U")
     ) {
       e.preventDefault();
+    }
+  });
+
+  // Smooth Scroll (Lenis) + GSAP ScrollTrigger Motion
+  const prefersReducedMotion =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hasGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
+  let lenisInstance = null;
+  let headingTriggers = [];
+  let cardTriggers = [];
+
+  if (hasGsap) {
+    window.gsap.registerPlugin(window.ScrollTrigger);
+  }
+
+  if (!prefersReducedMotion && typeof window.Lenis === "function") {
+    lenisInstance = new window.Lenis({
+      duration: 1.05,
+      easing: (x) => Math.min(1, 1.001 - Math.pow(2, -10 * x)),
+      smoothWheel: true
+    });
+
+    if (hasGsap) {
+      lenisInstance.on("scroll", window.ScrollTrigger.update);
+      window.gsap.ticker.add((time) => {
+        lenisInstance.raf(time * 1000);
+      });
+      window.gsap.ticker.lagSmoothing(0);
+    } else {
+      const rafLoop = (time) => {
+        lenisInstance.raf(time);
+        requestAnimationFrame(rafLoop);
+      };
+      requestAnimationFrame(rafLoop);
+    }
+  }
+
+  function clearTriggers(list) {
+    list.forEach((tr) => {
+      if (tr && typeof tr.kill === "function") tr.kill();
+    });
+    list.length = 0;
+  }
+
+  function initHeadingReveals() {
+    clearTriggers(headingTriggers);
+    if (prefersReducedMotion || !hasGsap) return;
+
+    document.querySelectorAll(".hero-title, .section-title").forEach((heading) => {
+      const rawText = (heading.textContent || "").trim();
+      if (!rawText) return;
+
+      const words = rawText.split(/\s+/);
+      heading.innerHTML = words
+        .map((w) => `<span class="word-wrap"><span class="word">${escapeHtml(w)}</span></span>`)
+        .join(" ");
+
+      const wordEls = heading.querySelectorAll(".word");
+      const tween = window.gsap.fromTo(
+        wordEls,
+        { yPercent: 105, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.6,
+          stagger: 0.045,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: heading,
+            start: "top 90%",
+            once: true
+          }
+        }
+      );
+      if (tween && tween.scrollTrigger) {
+        headingTriggers.push(tween.scrollTrigger);
+      }
+    });
+  }
+
+  function initCardEntrances() {
+    clearTriggers(cardTriggers);
+    if (prefersReducedMotion || !hasGsap) return;
+
+    const groups = [
+      { container: ".hero-stats", items: ".stat-card" },
+      { container: "#leadership-grid", items: ".leader-card" },
+      { container: "#agenda-grid", items: ".docket-row" }
+    ];
+
+    groups.forEach(({ container, items }) => {
+      const rootEl = document.querySelector(container);
+      if (!rootEl) return;
+      const targets = rootEl.querySelectorAll(items);
+      if (!targets.length) return;
+
+      const tween = window.gsap.fromTo(
+        targets,
+        { y: 16, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.5,
+          stagger: 0.07,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: rootEl,
+            start: "top 88%",
+            once: true
+          }
+        }
+      );
+      if (tween && tween.scrollTrigger) {
+        cardTriggers.push(tween.scrollTrigger);
+      }
+    });
+  }
+
+  function refreshMotionAnimations() {
+    initHeadingReveals();
+    initCardEntrances();
+    if (hasGsap && !prefersReducedMotion) {
+      window.ScrollTrigger.refresh();
+    }
+  }
+
+  // Route all internal anchor links (including mobile bottom bar) through Lenis
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const href = link.getAttribute("href");
+    if (!href || href === "#") return;
+    const target = document.querySelector(href);
+    if (!target) return;
+
+    e.preventDefault();
+    closeMobileMenu();
+    if (lenisInstance) {
+      lenisInstance.scrollTo(target, { offset: -72 });
+    } else {
+      target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
     }
   });
 
